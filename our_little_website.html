@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f0e4">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>For My Favourite Person</title>
+<style>
+:root{--paper:#f6f1e5;--ink:#29231f;--rose:#b96d83;--muted:#8d8981;--line:#dfd8ca;--plum:#594451}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial, sans-serif}
+.serif{font-family:Georgia,'Times New Roman',serif}.script{font-family:'Brush Script MT','Segoe Script',cursive}
+section{padding:90px 24px;border-bottom:1px solid var(--line);text-align:center}
+.kicker{font-size:11px;letter-spacing:5px;color:#b17c83;text-transform:uppercase;margin-bottom:22px}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:50px 24px;background:radial-gradient(ellipse at 12% 8%,#eee0dc 0,transparent 35%),radial-gradient(ellipse at 90% 85%,#e7d9d6 0,transparent 34%),var(--paper);position:relative}
+.hero h1{font-weight:400;font-size:clamp(54px,13vw,88px);line-height:.95;margin:18px 0 30px}.hero h1 em{display:block;color:var(--plum);font-weight:400}
+.rule{display:flex;align-items:center;gap:16px;width:min(330px,80%);color:var(--rose);font-size:22px;margin:0 auto 28px}.rule:before,.rule:after{content:"";height:1px;background:#cfc2b0;flex:1}
+.sub{font-size:18px;line-height:1.7;color:#77736c;max-width:440px;margin:0 auto}.date{display:inline-block;margin-top:38px;padding:10px 22px;border:1px solid #e5ded4;border-radius:30px;background:#ffffff80;color:#99918b;font-size:11px;letter-spacing:3px;white-space:nowrap;max-width:calc(100vw - 48px)}
+.scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);color:#a49b92;font-size:10px;line-height:1;letter-spacing:4px;text-decoration:none;text-align:center;white-space:nowrap}.scroll span{display:block;font-size:20px;line-height:1;margin-top:6px}
+.envelope-section{padding-top:100px;padding-bottom:100px}.envelope{width:min(490px,90vw);height:245px;margin:0 auto;position:relative;cursor:pointer;filter:drop-shadow(0 20px 18px #786b5526);perspective:900px}
+.env-base{position:absolute;inset:0;background:#e7d7bd;border-radius:5px;overflow:hidden}.env-base:before,.env-base:after{content:"";position:absolute;inset:0}.env-base:before{background:linear-gradient(145deg,transparent 49.8%,#f2e7d3 50%),linear-gradient(35deg,transparent 49.8%,#f5ead7 50%)}.env-flap{position:absolute;inset:0;background:#f1e4ce;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .8s;z-index:2}.seal{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-25%);width:82px;height:82px;border-radius:50%;background:var(--rose);border:8px solid #d9b2b5;color:white;display:grid;place-items:center;font:italic 27px Georgia}
+.envelope.open .env-flap{transform:rotateX(180deg)}.tap{color:var(--rose);font-size:24px;margin:28px 0 10px}.smallcaps{font-size:10px;letter-spacing:4px;color:#aaa198;text-transform:uppercase}
+.letter{display:none;max-width:620px;margin:38px auto 0;padding:32px 28px;background:#fffdf8;border:1px solid #e9e0d4;border-radius:8px;text-align:left;line-height:1.85;color:#625c55;box-shadow:0 12px 30px #5b49300d}.letter.show{display:block;animation:fade .5s}.letter h3{font:normal 30px Georgia;margin:0 0 20px;color:var(--ink);text-align:center}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h2{font:normal clamp(30px,7vw,42px) Georgia;margin:0 auto 42px;max-width:600px;line-height:1.2}.list{max-width:650px;margin:auto;text-align:left}.item{display:flex;gap:24px;padding:25px 0;border-top:1px solid var(--line);font:21px/1.55 Georgia;color:#514a43}.num{font:12px Georgia;letter-spacing:2px;color:#b59c73;padding-top:8px}
+.cards{max-width:650px;margin:auto;display:grid;gap:18px;text-align:left}.reason{background:#fffdf8;border:1px solid #e8e1d6;border-radius:22px;padding:28px 30px}.reason .symbol{width:44px;height:44px;border-radius:50%;background:#f7e9e9;color:var(--rose);display:grid;place-items:center;margin-bottom:20px}.reason h3{font:normal 24px Georgia;margin:0 0 12px}.reason p{color:#858078;line-height:1.7;margin:0;font-size:16px}
+.tracklist{max-width:650px;margin:36px auto 0;background:#fffdf8;border:1px solid #e8e1d6;border-radius:24px;overflow:hidden;text-align:left}.track{display:flex;align-items:center;gap:16px;padding:18px 24px;border-bottom:1px solid #eee8df}.track:last-child{border:0}.trackno{color:#b78d9b;font:italic 16px Georgia}.trackname{flex:1;font:21px Georgia}.artist{display:block;color:#aaa198;font:10px Arial;letter-spacing:3px;margin-top:7px;text-transform:uppercase}.play{border:1px solid #e1d8d1;border-radius:50%;width:46px;height:46px;background:transparent;color:var(--rose);font-size:18px;cursor:pointer}.play:active{background:#f4e6e7}.audio-help{max-width:550px;margin:24px auto 0;color:#827c73;font-size:14px;line-height:1.6}.upload{display:inline-block;margin-top:12px;padding:10px 16px;border:1px solid #d9cfc2;border-radius:22px;color:#8f6874;font-size:12px;cursor:pointer}.upload input{display:none}audio{width:min(550px,90%);margin-top:20px}
+.gallery{display:flex;gap:18px;overflow-x:auto;max-width:100%;padding:20px 4px 35px;scroll-snap-type:x mandatory}.photo{flex:0 0 78%;max-width:350px;background:white;padding:12px 12px 20px;box-shadow:0 12px 24px #51432b1a;transform:rotate(-1deg);scroll-snap-align:center}.photo:nth-child(even){transform:rotate(1deg)}.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;background:#e9e1d4;display:block}.photo figcaption{font:italic 20px 'Brush Script MT',cursive;color:#8e7880;padding-top:12px}.gallery-note{color:#a47b83;font-size:11px;letter-spacing:3px;text-transform:uppercase;text-decoration:underline;text-underline-offset:7px}
+.heart-button{width:82px;height:82px;border:0;border-radius:50%;background:var(--rose);color:#fff8eb;font-size:34px;box-shadow:0 8px 18px #a15b702c;cursor:pointer}.heart-count{margin-top:25px;color:#aaa198;font-size:10px;letter-spacing:4px;text-transform:uppercase}.floating{position:fixed;right:22px;bottom:24px;width:60px;height:60px;border:0;border-radius:50%;background:var(--rose);color:#fff8eb;font-size:25px;box-shadow:0 7px 20px #76505a40;cursor:pointer;z-index:5}
+.heart-button,.floating{transition:transform .15s ease}.heart-button:active,.floating:active{transform:scale(.88)}.heart-burst{position:fixed;width:18px;height:18px;color:var(--rose);font-size:18px;pointer-events:none;z-index:20;animation:heartFloat 1.2s ease-out forwards}@keyframes heartFloat{0%{opacity:1;transform:translate(-50%,0) scale(.8) rotate(0)}100%{opacity:0;transform:translate(calc(-50% + var(--drift)), -120px) scale(1.4) rotate(20deg)}}
+footer{padding:50px 20px;text-align:center;color:#a49a8e;font:italic 18px Georgia}
+@media(min-width:700px){section{padding:110px 30px}.cards{grid-template-columns:1fr 1fr}.photo{flex-basis:320px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">A little something I made</div>
+  <h1 class="serif">For my <em>Favourite</em></h1>
+  <div class="rule">♥</div>
+  <p class="sub">Some things are easier to show than explain. So I made you a little space that is just ours.</p>
+  <div class="date">OURS SINCE 25 APRIL 2026</div>
+  <a class="scroll" href="#letter" aria-label="Scroll to the letter">SCROLL <span>⌄</span></a>
+</header>
+<section class="envelope-section">
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the letter">
+    <div class="env-base"></div><div class="env-flap"></div><div class="seal">♡</div>
+  </div>
+  <div class="tap script">tap to open</div>
+  <div class="smallcaps">A little message, just for you</div>
+  <article class="letter" id="letter">
+    <h3>Hey you ❤️</h3>
+    <p>Honestly, I don't even know where to start. I just wanted to do something different for you, because a normal text couldn't carry everything I wanted to say.</p>
+    <p>You have become such a big part of my life. I love the random moments, the laughs, the small things we do and even the times we get on each other's nerves. It's all part of us.</p>
+    <p>I'm not going to pretend I'm perfect or write a whole movie script here. I just want you to know that I choose you, I appreciate you, and I'm happy it's you I'm doing life with. Keep being you. I love you. ❤️</p>
+    <p style="text-align:right;font-style:italic">— Yours, always.</p>
+  </article>
+</section>
+<section>
+  <div class="kicker">Little things</div><h2>The small things about you that stay on my mind</h2>
+  <div class="list">
+    <div class="item"><span class="num">01</span><span>Your laugh — especially when you're trying so hard not to laugh.</span></div>
+    <div class="item"><span class="num">02</span><span>How you can turn an ordinary day into a good one without even trying.</span></div>
+    <div class="item"><span class="num">03</span><span>Your random stories and the way one conversation turns into ten.</span></div>
+    <div class="item"><span class="num">04</span><span>How you look at me when you know exactly what I'm thinking.</span></div>
+    <div class="item"><span class="num">05</span><span>The little ways you show you care, even when you don't say much.</span></div>
+    <div class="item"><span class="num">06</span><span>Simply having you around. Even doing nothing feels like something.</span></div>
+  </div>
+</section>
+<section>
+  <div class="kicker">Reasons</div><h2>Why it's you, every time</h2>
+  <div class="cards">
+    <div class="reason"><div class="symbol">♡</div><h3>You feel like home</h3><p>When everything else is doing too much, being with you makes things feel a little easier.</p></div>
+    <div class="reason"><div class="symbol">✦</div><h3>You make me laugh</h3><p>Even when I'm not in the mood, somehow you find a way to get that smile out of me.</p></div>
+    <div class="reason"><div class="symbol">☼</div><h3>You are your own person</h3><p>I love your personality, your energy and all the little things that make you you.</p></div>
+    <div class="reason"><div class="symbol">♡</div><h3>You make the ordinary special</h3><p>It's not always about big plans. Sometimes it's just us, and that's enough.</p></div>
+  </div>
+</section>
+<section>
+  <div class="kicker">Soundtrack</div><h2>The songs that remind me of us</h2>
+  <p class="script" style="font-size:22px;color:#a59a91">Press play — the music plays right here.</p>
+  <div class="tracklist" id="tracklist">
+    <div class="track"><span class="trackno">1</span><div class="trackname">It's You<span class="artist">Hezima ft. Andy Saharan</span></div><button class="play" data-track="0">▶</button></div>
+    <div class="track"><span class="trackno">2</span><div class="trackname">Toyin Tomato<span class="artist">Strei</span></div><button class="play" data-track="1">▶</button></div>
+    <div class="track"><span class="trackno">3</span><div class="trackname">Photograph<span class="artist">Ed Sheeran</span></div><button class="play" data-track="2">▶</button></div>
+    <div class="track"><span class="trackno">4</span><div class="trackname">Mirrors<span class="artist">Beth</span></div><button class="play" data-track="3">▶</button></div>
+    <div class="track"><span class="trackno">5</span><div class="trackname">Blue<span class="artist">Ruger</span></div><button class="play" data-track="4">▶</button></div>
+    <div class="track"><span class="trackno">6</span><div class="trackname">Heaven Baby<span class="artist">Ayra Starr & Zayn</span></div><button class="play" data-track="5">▶</button></div>
+    <div class="track"><span class="trackno">7</span><div class="trackname">Freaky Girl Pt. 3<span class="artist">Vybz Kartel</span></div><button class="play" data-track="6">▶</button></div>
+    <div class="track"><span class="trackno">8</span><div class="trackname">I'm in Love<span class="artist">Patoranking</span></div><button class="play" data-track="7">▶</button></div>
+    <div class="track"><span class="trackno">9</span><div class="trackname">I Miss Her<span class="artist">Colahyy Rich</span></div><button class="play" data-track="8">▶</button></div>
+  </div>
+  <div class="audio-help">To make the songs playable, choose the MP3 files saved on your phone. They will play in this page and won't open YouTube.</div>
+  <label class="upload">＋ Add your song files <input id="audioFiles" type="file" accept="audio/*" multiple></label>
+  <audio id="player" controls preload="none"></audio>
+</section>
+<section>
+  <div class="kicker">Evidence</div><h2>Little moments worth keeping</h2>
+  <div class="gallery" id="gallery">
+    <figure class="photo"><img src="1000315879.webp" alt="The lady taking a casual mirror selfie"><figcaption>you, caught in a little moment</figcaption></figure>
+    <figure class="photo"><img src="1000315753.webp" alt="The man taking a selfie wearing a blue cap"><figcaption>me, just being myself</figcaption></figure>
+    <figure class="photo"><img src="1000313690.webp" alt="The man taking a casual selfie indoors"><figcaption>me, on an ordinary day</figcaption></figure>
+    <figure class="photo"><img src="1000309343.webp" alt="The lady posing with red braids and glasses"><figcaption>you, in your red-braided glow</figcaption></figure>
+    <figure class="photo"><img src="1000295423.webp" alt="A close-up of the lady's hands with blue nails, as both are represented"><figcaption>me and you, in a little sign of love</figcaption></figure>
+    <figure class="photo"><img src="1000233649.webp" alt="The lady smiling while taking a selfie"><figcaption>you, in that beautiful smile</figcaption></figure>
+    <figure class="photo"><img src="1000129351.webp" alt="The man and lady together outside on grass"><figcaption>me and you, enjoying the park</figcaption></figure>
+    <figure class="photo"><img src="1000129341.webp" alt="The man and lady together at night"><figcaption>me and you, under the night lights</figcaption></figure>
+    <figure class="photo"><img src="1000129340.webp" alt="The man and lady taking a mirror selfie"><figcaption>me and you at 14:06, Friday</figcaption></figure>
+  </div>
+  <label class="upload">＋ Add photos from your phone <input id="photoFiles" type="file" accept="image/*" multiple></label>
+</section>
+<section>
+  <div class="kicker">One button, no reason</div><h2>Send me a heart</h2>
+  <p class="sub">Whenever you think of me, tap the heart. It's a small way of saying, “hey, I'm thinking of you.”</p>
+  <button class="heart-button" id="bigHeart" aria-label="Send a heart">♥</button>
+  <div class="heart-count"><span id="count">0</span> hearts so far</div>
+</section>
+<footer>Made with love, just for you. ♡</footer>
+<button class="floating" id="floatHeart" aria-label="Send a heart">♥</button>
+<script>
+const envelope=document.getElementById('envelope');
+const letter=document.getElementById('letter');
+const tapText=document.querySelector('.tap');
+
+function openLetter(){
+  const isOpen=envelope.classList.toggle('open');
+  letter.classList.toggle('show',isOpen);
+  envelope.setAttribute('aria-expanded',String(isOpen));
+  envelope.setAttribute('aria-label',isOpen?'Close the letter':'Open the letter');
+  tapText.textContent=isOpen?'tap to close':'tap to open';
+  if(isOpen)letter.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+envelope.setAttribute('aria-expanded','false');
+envelope.addEventListener('click',openLetter);
+envelope.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}
+});
+
+const player=document.getElementById('player');
+const filesInput=document.getElementById('audioFiles');
+const buttons=[...document.querySelectorAll('.play')];
+const defaultTracks=[
+  "1 - It's You.mp3",
+  "2 - Toyin Tomato.mp3",
+  "3 - Photograph.mp3",
+  "4 - Mirrors.mp3",
+  "5 - Blue.mp3",
+  "6 - Heaven Baby.mp3",
+  "7 - Freaky Girl Pt. 3.mp3",
+  "8 - I'm in Love.mp3",
+  "9 - I Miss Her.mp3"
+];
+let tracks=[...defaultTracks];
+let activeTrack=-1;
+
+function resetTrackButtons(){
+  buttons.forEach(button=>button.textContent='▶');
+}
+
+filesInput.addEventListener('change',()=>{
+  tracks.forEach(url=>URL.revokeObjectURL(url));
+  if(filesInput.files.length)tracks=[...filesInput.files].map(file=>URL.createObjectURL(file));
+  buttons.forEach((button,index)=>{
+    const available=Boolean(tracks[index]);
+    button.disabled=!available;
+    button.style.opacity=available?'1':'.45';
+  });
+  if(tracks.length){
+    activeTrack=0;
+    player.src=tracks[0];
+  }
+});
+
+buttons.forEach(button=>{
+  button.disabled=false;
+  button.style.opacity='1';
+  button.setAttribute('aria-label','Play selected song');
+  button.addEventListener('click',()=>{
+    const index=Number(button.dataset.track);
+    if(!tracks[index]){
+      filesInput.click();
+      return;
+    }
+    if(activeTrack===index&&!player.paused){
+      player.pause();
+      return;
+    }
+    activeTrack=index;
+    if(!player.src||player.src!==tracks[index])player.src=tracks[index];
+    resetTrackButtons();
+    button.textContent='Ⅱ';
+    button.setAttribute('aria-label','Pause selected song');
+    player.play().catch(()=>resetTrackButtons());
+  });
+});
+
+player.addEventListener('play',()=>{
+  resetTrackButtons();
+  const button=buttons[activeTrack];
+  if(button)button.textContent='Ⅱ';
+});
+player.addEventListener('pause',resetTrackButtons);
+player.addEventListener('ended',()=>{
+  activeTrack=-1;
+  resetTrackButtons();
+});
+
+const photoUrls=[];
+document.getElementById('photoFiles').addEventListener('change',event=>{
+  const gallery=document.getElementById('gallery');
+  [...event.target.files].forEach(file=>{
+    const url=URL.createObjectURL(file);
+    photoUrls.push(url);
+    const figure=document.createElement('figure');
+    figure.className='photo';
+    const image=document.createElement('img');
+    image.src=url;
+    image.alt=file.name.replace(/\.[^.]+$/,'');
+    const caption=document.createElement('figcaption');
+    caption.textContent='me and you, adding another memory';
+    figure.append(image,caption);
+    gallery.append(figure);
+  });
+  gallery.scrollTo({left:gallery.scrollWidth,behavior:'smooth'});
+});
+
+window.addEventListener('beforeunload',()=>{
+  tracks.forEach(url=>URL.revokeObjectURL(url));
+  photoUrls.forEach(url=>URL.revokeObjectURL(url));
+});
+
+let count=0;
+try{count=Number(localStorage.getItem('ourHearts')||0)}catch(error){}
+const countEl=document.getElementById('count');
+countEl.textContent=count;
+
+function createHeartBurst(clientX,clientY){
+  const heart=document.createElement('span');
+  heart.className='heart-burst';
+  heart.textContent='♥';
+  heart.style.left=`${clientX}px`;
+  heart.style.top=`${clientY}px`;
+  heart.style.setProperty('--drift',`${Math.round(Math.random()*80-40)}px`);
+  document.body.append(heart);
+  heart.addEventListener('animationend',()=>heart.remove());
+}
+
+function heart(event){
+  count++;
+  countEl.textContent=count;
+  try{localStorage.setItem('ourHearts',String(count))}catch(error){}
+  const rect=(event.currentTarget).getBoundingClientRect();
+  createHeartBurst(event.clientX||rect.left+rect.width/2,event.clientY||rect.top+rect.height/2);
+  const burst=document.createElement('span');
+  burst.className='heart-burst';
+  burst.textContent='♡';
+  burst.style.left=`${rect.left+rect.width/2}px`;
+  burst.style.top=`${rect.top+rect.height/2}px`;
+  burst.style.setProperty('--drift','35px');
+  document.body.append(burst);
+  burst.addEventListener('animationend',()=>burst.remove());
+}
+document.getElementById('bigHeart').addEventListener('click',heart);
+document.getElementById('floatHeart').addEventListener('click',heart);
+</script>
+</body></html>
